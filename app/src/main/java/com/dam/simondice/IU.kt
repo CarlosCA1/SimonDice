@@ -48,7 +48,7 @@ fun Botonera() {
                 Boton(color)
             }
         }
-        // TERCER FILA: Botones de colores (azul, amarillo)
+        // TERCERA FILA: Botones de colores (azul, amarillo)
         Row {
             for (color in Colores2.values()) {
                 Log.d("Juego", "Botonera: ${color.ordinal}")
