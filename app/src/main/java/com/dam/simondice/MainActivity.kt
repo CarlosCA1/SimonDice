@@ -15,15 +15,14 @@ import androidx.compose.ui.tooling.preview.Preview
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // inicializamos ViewModel
+        val miViewModel: MyViewModel = MyViewModel()
+
         enableEdgeToEdge()
         setContent {
-            IU()
+                // llamamos a la IU pasando el ViewModel
+                IU(miViewModel)
         }
     }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun FunPreview() {
-    IU()
 }

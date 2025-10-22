@@ -21,70 +21,52 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun IU() {
-    Botonera()
-}
-
-/**
- * Botones de colores
- */
-@Composable
-fun Botonera() {
-    // Usa una Columna para apilar las filas verticalmente
+fun IU(miViewModel: MyViewModel) {
     Column(
         modifier = Modifier.fillMaxSize(),
-        // Opcional: Centra todo el contenido en la pantalla
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically) // <-- CAMBIO AQUÍ
     ) {
-        // PRIMERA FILA: Botones de puntuación
+        // PRIMERA FILA: Botón de puntuación
         Row {
-            BotonScore()
+            TextoScore()
         }
+
         // SEGUNDA FILA: Botones de colores (rojo, verde)
         Row {
-            for (color in Colores1.values()) {
-                Log.d("Juego", "Botonera: ${color.ordinal}")
-                Boton(color)
-            }
+            Boton(miViewModel, Colores.CLASE_ROJO)
+            Boton(miViewModel, Colores.CLASE_VERDE)
         }
+
         // TERCERA FILA: Botones de colores (azul, amarillo)
         Row {
-            for (color in Colores2.values()) {
-                Log.d("Juego", "Botonera: ${color.ordinal}")
-                Boton2(color)
-            }
+            Boton(miViewModel, Colores.CLASE_AZUL)
+            Boton(miViewModel, Colores.CLASE_AMARILLO)
         }
 
         // CUARTA FILA: Botón de Start
         Row {
-            BotonStart()
+            BotonStart(miViewModel, Colores.CLASE_START)
         }
     }
 }
 
+
 @Composable
-fun BotonScore() {
-    Button(
-        colors= ButtonDefaults.buttonColors(Color.Black),
-        onClick = { Log.d("Juego","Click!") },
-        shape = RectangleShape,
-        modifier = Modifier
-            .size((170).dp, (70).dp)
-            .padding(15.dp)
-    ) {
+fun TextoScore() {
         // utilizamos el texto del enum
-        Text(text = "Score: ", fontSize = 20.sp)
+        Text(text = "Score: ", fontSize = 25.sp, color = Color.Black)
     }
-}
 
 
 @Composable
-fun Boton(enum_color: Colores1) {
+fun Boton(miViewModel: MyViewModel, enum_color: Colores) {
     Button(
         // utilizamos el color del enum
         colors =  ButtonDefaults.buttonColors(enum_color.color),
-        onClick = { Log.d("Juego","Click!") },
+        onClick = { Log.d("Juego","Click!")
+            miViewModel.comprobar(enum_color.ordinal)
+                  },
         shape = RectangleShape,
         modifier = Modifier
             .size((180).dp, (100).dp)
@@ -96,11 +78,13 @@ fun Boton(enum_color: Colores1) {
 }
 
 @Composable
-fun Boton2(enum_color: Colores2) {
+fun Boton2(miViewModel: MyViewModel, enum_color: Colores) {
     Button(
         // utilizamos el color del enum
         colors =  ButtonDefaults.buttonColors(enum_color.color),
-        onClick = { Log.d("Juego","Click!") },
+        onClick = { Log.d("Juego","Click!")
+            miViewModel.comprobar(enum_color.ordinal)
+                  },
         shape = RectangleShape,
         modifier = Modifier
             .size((180).dp, (100).dp)
@@ -112,10 +96,13 @@ fun Boton2(enum_color: Colores2) {
 }
 
 @Composable
-fun BotonStart(){
+fun BotonStart(miViewModel: MyViewModel, enum_color: Colores){
         Button(
-            colors= ButtonDefaults.buttonColors(Color.Black),
-            onClick = { Log.d("Juego", "Click!") },
+            // utilizamos el color del enum
+            colors =  ButtonDefaults.buttonColors(enum_color.color),
+            onClick = { Log.d("Juego", "Click!")
+                miViewModel.crearRandom()
+                      },
             modifier = Modifier
                 .size((130).dp, (70).dp)
                 .padding(15.dp)
@@ -131,5 +118,5 @@ fun BotonStart(){
 @Preview(showBackground = true)
 @Composable
 fun IUPreview() {
-    IU()
+    IU(MyViewModel())
 }

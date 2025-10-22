@@ -16,6 +16,7 @@ object Datos {
     var secuenciaUsuario = mutableListOf<Int>()
     var record = 0
     var estado = Estado.INICIO
+    var numero = 0
 }
 
 /**
@@ -36,12 +37,10 @@ enum class Estado {
  * Colores utilizados
  */
 
-enum class Colores1(val color: Color, val txt: String) {
+enum class Colores(val color: Color, val txt: String) {
     CLASE_ROJO(color = Color.Red, txt = "vermello"),
-    CLASE_VERDE(color = Color.Green, txt = "verde")
-}
-
-enum class Colores2(val color: Color, val txt: String) {
+    CLASE_VERDE(color = Color.Green, txt = "verde"),
     CLASE_AZUL(color = Color.Blue, txt = "azul"),
-    CLASE_AMARILLO(color = Color.Yellow, txt = "amarelo")
+    CLASE_AMARILLO(color = Color.Yellow, txt = "amarelo"),
+    CLASE_START(color = Color.LightGray, txt = "Start")
 }
